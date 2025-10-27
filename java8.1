@@ -1,0 +1,129 @@
+/* ===========================================================
+   WEB APPLICATION USING SERVLETS AND JSP
+   PART A: USER LOGIN USING SERVLET AND HTML FORM
+   ===========================================================
+
+   OBJECTIVE:
+   To develop a Java Servlet that accepts user credentials through an HTML form
+   and displays a personalized welcome message upon successful login.
+
+   ===========================================================
+   1️⃣ index.html (User Input Form)
+   ===========================================================
+*/
+
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Login</title>
+</head>
+<body style="font-family: Arial; background-color: #f2f2f2; text-align:center; padding-top: 100px;">
+    <h2>User Login Form</h2>
+    <form action="login" method="post" style="display:inline-block; padding:20px; background:white; border-radius:10px; box-shadow:0 0 10px #ccc;">
+        <label><b>Username:</b></label><br>
+        <input type="text" name="username" required><br><br>
+
+        <label><b>Password:</b></label><br>
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="Login" style="padding:10px 20px;">
+    </form>
+</body>
+</html>
+
+
+
+
+/* ===========================================================
+   2️⃣ LoginServlet.java (Servlet Code)
+   ===========================================================
+*/
+
+package com.example;
+
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class LoginServlet extends HttpServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        // Get form data from request
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+        // Hardcoded user credentials (can be replaced with DB check)
+        String validUser = "admin";
+        String validPass = "1234";
+
+        // Generate HTML response
+        out.println("<html><body style='font-family:Arial; text-align:center; margin-top:100px;'>");
+
+        if (validUser.equals(username) && validPass.equals(password)) {
+            out.println("<h2 style='color:green;'>Welcome, " + username + "!</h2>");
+            out.println("<p>Login Successful. You can now access your dashboard.</p>");
+        } else {
+            out.println("<h2 style='color:red;'>Invalid Username or Password!</h2>");
+            out.println("<a href='index.html'>Try Again</a>");
+        }
+
+        out.println("</body></html>");
+        out.close();
+    }
+}
+
+
+
+
+/* ===========================================================
+   3️⃣ web.xml (Deployment Descriptor)
+   ===========================================================
+*/
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.example.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
+
+/* ===========================================================
+   ✅ HOW TO RUN
+   ===========================================================
+   1. Create a Dynamic Web Project in Eclipse (name: WebApp_Login).
+   2. Place index.html inside "WebContent".
+   3. Place LoginServlet.java inside "src/com/example".
+   4. Place web.xml inside "WebContent/WEB-INF".
+   5. Run the project on Apache Tomcat (version 10+).
+   6. Visit: http://localhost:8080/WebApp_Login/index.html
+   7. Use credentials:
+      Username: admin
+      Password: 1234
+   -----------------------------------------------------------
+   OUTPUT:
+   ✅ If valid → “Welcome, admin!”
+   ❌ If invalid → “Invalid Username or Password!”
+   ===========================================================
+*/
